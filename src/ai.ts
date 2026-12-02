@@ -6,7 +6,7 @@ import { getCurrentConfig, updateConfig } from './config.ts';
 import { logEvent } from './server.ts';
 
 const MODEL = 'gpt-5.4-nano';
-const IMAGE_MODEL = 'gpt-image-1-mini';
+const IMAGE_MODEL = 'gpt-image-2.5-flare';
 const TOKEN_LIMIT_24H = 200_000;
 
 

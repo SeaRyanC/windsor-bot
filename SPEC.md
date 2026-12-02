@@ -91,7 +91,7 @@ Keep a global rolling window of never consuming more than 200,000 tokens during 
 
 ## Icon Feature
 
-For our auto-generated icon, we'll use OpenAI API. Use `gpt-image-1-mini`, 1024x1024, auto quality, transparency on, png format, with a prompt like
+For our auto-generated icon, we'll use OpenAI API. Use `gpt-image-2.5-flare`, 1024x1024, low quality, transparency on, png format, with a prompt like
 
 > Black-on-transparent line drawing icon for the TODO item: "take out the trash". Do not produce any text. Use big, thick lines. No fine detailing.
 
