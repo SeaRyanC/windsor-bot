@@ -5,6 +5,7 @@ import {
     Partials,
     type Guild,
     type Message,
+    type MessageReplyOptions,
     type MessageReaction,
     type PartialMessageReaction,
     type PartialUser,
@@ -133,7 +134,7 @@ async function reactSafe(message: Message, emoji: Reaction, clearThinking = true
     }
 }
 
-async function replySafe(message: Message, content: string): Promise<Message | null> {
+async function replySafe(message: Message, content: string | MessageReplyOptions): Promise<Message | null> {
     try {
         return await message.reply(content);
     } catch {
@@ -539,7 +540,10 @@ export function createWindsorBot(): WindsorBotHandle {
             thinkingReacted = !await isIconCached(strippedText, iconCacheDir);
             if (thinkingReacted) await reactSafe(message, Reaction.thinking);
             const iconPath = await generateIcon(strippedText, iconCacheDir);
-            if (iconPath) job.iconPath = iconPath;
+            if (iconPath) {
+                job.iconPath = iconPath;
+                if (thinkingReacted) await replySafe(message, { files: [iconPath] });
+            }
         }
 
         await refreshMessage(message);
